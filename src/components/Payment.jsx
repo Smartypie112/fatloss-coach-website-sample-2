@@ -62,8 +62,8 @@ export default function Payment() {
       <button
         onClick={() => {
           console.log("Trigger Payment Gateway");
-          alert("As it's a sample, payment won't work.");
-          navigate("/payment-success");
+          
+          navigate("/upi-payment");
         }}
         className="px-12 py-4 rounded-md bg-orange-500 text-black text-lg hover:bg-orange-600 transition font-semibold flex items-center gap-2"
       >

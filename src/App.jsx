@@ -17,11 +17,13 @@ import PaymentSuccess from './components/Payment-Success';
 import BlogPage from './components/BlogPage'; 
 import Form from "./components/Form";
 import FAQS from "./components/FAQS";
+import UpiPayment from './components/UpiPayment';
 
 function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
+      <Route path="/upi-payment" element={<UpiPayment />} />
       <Route path="/results" element={<ResultsPage />} />
       <Route path="/payment-success" element={<PaymentSuccess />} />
       <Route path="/blog/:id" element={<OneCompPageLayout Component={BlogPage} />} />    

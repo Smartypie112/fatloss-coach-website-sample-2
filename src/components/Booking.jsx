@@ -1,12 +1,10 @@
 import React, { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { Facebook, Chrome } from "lucide-react";
 
 export default function Booking() {
   const { serviceType } = useParams();
   const navigate = useNavigate();
 
-  const [showPhoneInput, setShowPhoneInput] = useState(false);
   const [phone, setPhone] = useState("");
 
   const services = {
@@ -31,12 +29,7 @@ export default function Booking() {
     );
   }
 
-  const handleLogin = () => {
-    setShowPhoneInput(true);
-    alert("As it's a sample, login won't work.");
-  };
-
-  const handlePhoneSubmit = (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
 
     if (phone.length < 10) {
@@ -44,7 +37,8 @@ export default function Booking() {
       return;
     }
 
-    alert("As it's a sample, payment won't work.");
+    console.log("Phone:", phone);
+
     navigate(`/payment/${serviceType}`);
   };
 
@@ -53,7 +47,7 @@ export default function Booking() {
       <div className="max-w-md mx-auto w-full bg-[#111111] rounded-2xl p-10 shadow-2xl border border-gray-800">
 
         <h1 className="text-3xl font-extrabold mb-3 text-center text-white">
-          {showPhoneInput ? "Enter Phone Number" : "Login Required"}
+          Enter Phone Number
         </h1>
 
         <p className="text-center text-gray-400 mb-8">
@@ -63,51 +57,25 @@ export default function Booking() {
           </span>
         </p>
 
-        {/* LOGIN STEP */}
-        {!showPhoneInput && (
-          <div className="space-y-5">
+        <form onSubmit={handleSubmit} className="space-y-6">
 
-            <button
-              onClick={handleLogin}
-              className="text-white w-full flex items-center justify-center gap-3 border border-gray-700 py-4 rounded-md hover:border-orange-500 hover:text-orange-500 transition"
-            >
-              <Chrome size={20} />
-              Login with Google
-            </button>
+          <input
+            type="tel"
+            placeholder="Enter Phone Number"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            className="w-full bg-black border border-gray-700 px-5 py-4 rounded-md focus:outline-none focus:border-orange-500 text-white"
+            required
+          />
 
-            <button
-              onClick={handleLogin}
-              className="text-white w-full flex items-center justify-center gap-3 border border-gray-700 py-4 rounded-md hover:border-orange-500 hover:text-orange-500 transition"
-            >
-              <Facebook size={20} />
-              Login with Facebook
-            </button>
+          <button
+            type="submit"
+            className="w-full bg-orange-500 text-black py-4 rounded-md text-lg hover:bg-orange-600 transition font-semibold"
+          >
+            Continue to Payment
+          </button>
 
-          </div>
-        )}
-
-        {/* PHONE STEP */}
-        {showPhoneInput && (
-          <form onSubmit={handlePhoneSubmit} className="space-y-6">
-
-            <input
-              type="tel"
-              placeholder="Enter Phone Number"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              className="w-full bg-black border border-gray-700 px-5 py-4 rounded-md focus:outline-none focus:border-orange-500 text-white"
-              required
-            />
-
-            <button
-              type="submit"
-              className="w-full bg-orange-500 text-black py-4 rounded-md text-lg hover:bg-orange-600 transition font-semibold flex items-center justify-center"
-            >
-              Continue to Payment
-            </button>
-
-          </form>
-        )}
+        </form>
 
       </div>
     </section>
